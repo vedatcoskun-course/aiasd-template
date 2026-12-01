@@ -1,0 +1,10 @@
+{
+  "_how_to_fill_this_in": [
+    "The review account of your app (ASSIGNMENT_10 §4.5): the address and the 4-digit code set on your host as AIASD_REVIEW_EMAIL and AIASD_REVIEW_CODE. Your Demo button logs in with them; give the same ones to your store's reviewer at S5.",
+    "build: the link of your new build with the Demo button (ASSIGNMENT_10 §4.5): the expo.dev link of an Expo Android build, the link of a GitHub release named week10 with your APK (not Expo), or the public TestFlight link (Apple App Store). Write it by the end of the lecture.",
+    "Your repository is private; never write these values in your code or in .env.example. You may delete this block after you read it. The checker ignores it."
+  ],
+  "email": "",
+  "code": "",
+  "build": ""
+}

@@ -1,0 +1,28 @@
+{
+  "_how_to_fill_this_in": [
+    "This file records the runs of your UAT (ASSIGNMENT_10 §4.3 and §5.1): the rehearsal with a classmate in the lecture (participant 1), and the real UAT with at least three real users by Saturday (participants 2, 3, 4 …). Each participant runs UAT-01 and their two scenarios (§4.2, 'Who runs what'): write one object for each run.",
+    "uat is the id of a scenario from week10/uat_scenarios.json.",
+    "participant is the 9-digit student number of a classmate. For a real user who is not in this course, write \"outside: \" and the first name and the first letter of the surname, for example \"outside: Ayşe Y.\". Never write an e-mail address.",
+    "kind is \"rehearsal\" for a classmate in the lecture and \"uat\" for a real user.",
+    "device names the participant's phone, for example 'Samsung A52, Android 14'. The app must be installed from your store.",
+    "version is the version of your app on the participant's phone, as the store page or your app shows it, for example \"1.0.2 (4)\".",
+    "result is \"done\", \"done with help\" or \"not done\". minutes is about how long the scenario took. note says what the participant did or said, in one full sentence.",
+    "evidence is the name of the screenshot of the result, saved in week10/uat/ (§4.2), for example \"uat/123456789_UAT-03.png\" or \"uat/outside-ayse-y_UAT-03.png\". Every run has one, except the run of UAT-01. For each real user, save also their message as week10/uat/outside-ayse-y_message.png.",
+    "Type this file yourself, by hand, right after the turn. No assistant writes, translates or corrects it. Your English or Turkish is not graded. A person reads it.",
+    "Add as many objects as you need, with a comma between them. You may delete this block after you read it. The checker ignores it."
+  ],
+  "week": 10,
+  "runs": [
+    {
+      "uat": "UAT-01",
+      "participant": "",
+      "kind": "rehearsal",
+      "device": "",
+      "version": "",
+      "result": "",
+      "minutes": 0,
+      "note": "",
+      "evidence": ""
+    }
+  ]
+}

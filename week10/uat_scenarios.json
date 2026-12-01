@@ -1,0 +1,23 @@
+{
+  "_how_to_fill_this_in": [
+    "This file holds your UAT scenarios (ASSIGNMENT_10 §4.2). Write them from the acceptance criteria in week02/requirements.json: every functional 'must' requirement must be checked by at least one scenario.",
+    "category is one of: core (exactly one, UAT-01: the main job of your product, from the login to the result; every participant runs it), feature, account, chatbot, error (at least one account, one chatbot and one error scenario).",
+    "id is 'UAT-' and a number: UAT-01 is the core scenario, then UAT-02, UAT-03 and so on. An id never changes its meaning.",
+    "req is the id of the requirement whose acceptance criterion the scenario checks, for example \"REQ-004\".",
+    "task is the goal, written in the user's words, for example \"You want to meet a friend in the library tomorrow at 10. Book a room for the two of you.\" It must not name a screen, a button or a step.",
+    "done_when is the condition, taken from the acceptance criterion, under which the scenario counts as done.",
+    "Write one scenario for the chatbot's requirement too, and one in which something goes wrong, for example a wrong login code.",
+    "An assistant may propose a draft of the scenarios (ASSIGNMENT_10 §1.1). You choose and rewrite each scenario yourself, and your AI log says what you took, what you changed and what you refused. Your English or Turkish is not graded. A person reads it.",
+    "Add as many objects as you need, with a comma between them. You may delete this block after you read it. The checker ignores it."
+  ],
+  "week": 10,
+  "scenarios": [
+    {
+      "id": "UAT-01",
+      "category": "core",
+      "req": "",
+      "task": "",
+      "done_when": ""
+    }
+  ]
+}

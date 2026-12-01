@@ -1,0 +1,21 @@
+{
+  "_how_to_fill_this_in": [
+    "This file records the rehearsal in which YOU played the user of a classmate's UAT (ASSIGNMENT_10 §4.4).",
+    "owner is the 9-digit student number of the owner of the app. Do not write your own number.",
+    "device names your phone. The app must be installed from the owner's store.",
+    "uats lists the ids of the owner's scenarios that you ran.",
+    "note says in one full sentence what was clear and what was not.",
+    "The owner writes the same rehearsal in their own week10/uat_runs.json. The instructor compares the two files.",
+    "Type this file yourself, by hand, right after the turn. No assistant writes, translates or corrects it. Your English or Turkish is not graded. A person reads it.",
+    "You may delete this block after you read it. The checker ignores it."
+  ],
+  "week": 10,
+  "participated": [
+    {
+      "owner": "",
+      "device": "",
+      "uats": [],
+      "note": ""
+    }
+  ]
+}
