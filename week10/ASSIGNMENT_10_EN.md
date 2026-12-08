@@ -479,3 +479,10 @@ flowchart LR
 
 Name the real host, database, LLM API and e-mail service that you use. Under the diagram, write in one sentence for
 each node what runs there, and write where the key of the LLM API is kept.
+
+---
+
+© 2026 Prof. Dr. Vedat COŞKUN. All rights reserved. This document is course material of AIASD (Istanbul Atlas
+University, Fall 2026), given to the enrolled students for use in the course only. It may not be copied, shared or
+published without written permission. You may give it to your AI assistant for your work in this course. This notice
+covers this document, not the work that you make.

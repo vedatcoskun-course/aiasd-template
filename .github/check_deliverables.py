@@ -3247,7 +3247,155 @@ def week10() -> None:
     _ai_log_whole_week(10)
 
 
-CHECKS = {1: week1, 2: week2, 3: week3, 4: week4, 5: week5, 6: week6, 7: week7, 8: week8, 9: week9, 10: week10}
+W11_RESULTS = ("ok", "problem", "n/a", "na")
+W11_DECISION = re.compile(r"^\s*(not fixed|fixed|düzeltilmedi|düzeltildi)\b", re.I)
+W11_FILE = "week11/store_check_11.md"
+
+
+def _w11_sections() -> tuple[str, dict[str, str]] | None:
+    """week11/store_check_11.md without its comments: the lines above §A, and the text under each '## A.' to '## D.'."""
+    raw = read(W11_FILE)
+    if raw is None:
+        return None
+    text = re.sub(r"<!--.*?-->", "", raw, flags=re.DOTALL)
+    marks = list(re.finditer(r"^##\s*([A-D])\.[^\n]*$", text, re.M))
+    parts: dict[str, str] = {}
+    for k, m in enumerate(marks):
+        end = marks[k + 1].start() if k + 1 < len(marks) else len(text)
+        parts[m.group(1)] = text[m.end():end].strip()
+    return (text[:marks[0].start()] if marks else text), parts
+
+
+def _w11_line(text: str, label: str) -> str:
+    """What stands after 'Label:' on its line."""
+    m = re.search(r"^[ \t]*" + re.escape(label) + r"[ \t]*:[ \t]*(.*)$", text, re.M | re.I)
+    return m.group(1).strip() if m else ""
+
+
+def _w11_count(value, least: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= least
+
+
+def week11() -> None:
+    """The store pre-review (7 Dec 2026). In the lecture: the header, the checklist and the critical reviewer of
+    week11/store_check_11.md, week11/prereview_given.json (two classmates' apps), week11/prereview_received.json (the
+    classmate who reviewed this app; the instructor compares the two sides), week11/server_check.png and the host
+    part. By Saturday: the decisions, the tests green and the AI log. The video (16 Dec), S6, the project report and
+    the user manual (23 Dec) are not checked here."""
+    me = my_number()
+    sec = _w11_sections()
+    head, parts = sec if sec else ("", {})
+
+    # --- in the lecture: the header and the checklist -------------------------------------------------------------
+    gaps = [k for k in ("Store", "Version tested", "Phone") if len(_w11_line(head, k)) < 2]
+    check(11, "week11/store_check_11.md names your store, the version that you tested and your phone",
+          sec is not None and not gaps,
+          "The first lines of week11/store_check_11.md must name your store, the version of your app that you tested "
+          "and your phone. Found: " + ("no such file." if sec is None else f"the line {gaps[0]} is empty." if gaps
+                                       else "every line is filled in."))
+    rows = _table_rows(parts.get("A", ""))
+    bad = [r[0] or str(n) for n, r in enumerate(rows, 1)
+           if len(r) < 4 or r[2].strip().lower() not in W11_RESULTS or len(r[3]) < 10]
+    check(11, "every item of the checklist in week11/store_check_11.md has its result and a note",
+          len(rows) >= 10 and not bad,
+          "In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) "
+          "and a note of one sentence that says what you tried and what you saw. Found: "
+          + ("no such file." if sec is None else f"{pl(len(rows), 'item')} in the table." if len(rows) < 10
+             else f"item {bad[0]} has no result or no note." if bad else "every item is filled in."))
+
+    # --- in the lecture: the critical reviewer --------------------------------------------------------------------
+    b = parts.get("B", "")
+    subs = {m.group(1): m for m in re.finditer(r"^###\s*B\.([123])[^\n]*$", b, re.M)}
+    order = sorted(subs.values(), key=lambda m: m.start())
+
+    def _sub(n: str) -> str:
+        m = subs.get(n)
+        if not m:
+            return ""
+        nxt = [x.start() for x in order if x.start() > m.start()]
+        return b[m.end():(nxt[0] if nxt else len(b))].strip()
+
+    b3 = _sub("3")
+    reasons = _table_rows(b3)
+    weak = [n for n, r in enumerate(reasons, 1) if len(r) < 3 or not re.search(r"https?://\S+", r[1]) or len(r[2]) < 10]
+    found_b = ("no such file." if sec is None else "B.1 is empty." if len(_prose(_sub("1"))) < 10
+               else "B.2 is empty." if len(_sub("2")) < 60
+               else f"{pl(len(reasons), 'reason')} in the table of B.3." if len(reasons) < 3
+               else f"reason {weak[0]} has no link or no finding." if weak
+               else "the line Answered is empty." if len(_w11_line(b3, "Answered")) < 10
+               else "the line Wrong is empty." if len(_w11_line(b3, "Wrong")) < 10 else "")
+    check(11, "the critical reviewer in week11/store_check_11.md has the three reasons and your checks", not found_b,
+          "Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for "
+          "word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found "
+          "there, then the reason that you answered and the reason that is wrong. Found: "
+          + (found_b or "every part is filled in."))
+
+    # --- in the lecture: the peer pre-review, both sides ----------------------------------------------------------
+    given = _w9_items("week11/prereview_given.json", "given", "owner")
+    owners = [str(x.get("owner", "")).strip() for x in given or []]
+    badg = [n for n, x in enumerate(given or [], 1)
+            if not re.fullmatch(r"\d{9}", str(x.get("owner", "")).strip()) or not filled(x.get("device"))
+            or not filled(x.get("version")) or not _w11_count(x.get("issue"), 1) or not _w11_count(x.get("findings"), 0)]
+    found_g = ("no such file, or it is not valid JSON." if given is None
+               else f"{pl(len(given), 'review')}." if len(given) < 2
+               else f"review {badg[0]} is not complete." if badg
+               else "your own number as owner." if me and me in owners
+               else "the same owner twice." if len(set(owners)) < len(owners) else "")
+    check(11, "week11/prereview_given.json records the two apps that you reviewed", not found_g,
+          "week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of "
+          "the owner, your device, the version that you installed, the number of the issue that you opened in the "
+          "owner's repository and the number of findings in it. Found: " + (found_g or "two complete reviews."))
+    got = _w9_items("week11/prereview_received.json", "received", "reviewer")
+    badr = [n for n, x in enumerate(got or [], 1)
+            if not re.fullmatch(r"\d{9}", str(x.get("reviewer", "")).strip()) or not _w11_count(x.get("issue"), 1)
+            or not _w11_count(x.get("findings"), 0)]
+    found_r = ("no such file, or it is not valid JSON." if got is None else "no review." if not got
+               else f"review {badr[0]} is not complete." if badr
+               else "your own number as reviewer." if me and me in [str(x.get("reviewer", "")).strip() for x in got]
+               else "")
+    check(11, "week11/prereview_received.json records the classmate who reviewed your app", not found_r,
+          "week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the "
+          "reviewer, the number of the issue that they opened in your repository and the number of findings in it. "
+          "Found: " + (found_r or "a complete review."))
+
+    # --- in the lecture: the server check and the host ------------------------------------------------------------
+    shot = any((ROOT / "week11" / f"server_check.{e}").is_file() for e in ("png", "jpg", "jpeg"))
+    check(11, "week11/server_check.png is there", shot,
+          "week11/server_check.png must be the screenshot of your app after you logged in with Demo on mobile data "
+          "(a .png or .jpg file). Found: no such file.")
+    c = parts.get("C", "")
+    server = [r for r in _table_rows(c) if r and r[0].strip().lower().startswith(("server", "sunucu"))]
+    srv = server[0] if server else []
+    found_c = ("no such file." if sec is None else "no Server row." if not srv
+               else "the Server row is not complete." if len(srv) < 6 or not all(srv[1:6])
+               else "no link in the Server row." if not re.search(r"https?://\S+", srv[4])
+               else "the line Data after a restart is empty." if len(_w11_line(c, "Data after a restart")) < 4 else "")
+    check(11, "week11/store_check_11.md has its host part", not found_c,
+          "In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, "
+          "the link of the host's page where you read it and the day you checked it, and the line Data after a restart "
+          "must be filled in. Found: " + (found_c or "every part is filled in."))
+
+    # --- by Saturday: the decisions -------------------------------------------------------------------------------
+    dec = _table_rows(parts.get("D", ""))
+    badd = []
+    for n, r in enumerate(dec, 1):
+        m = W11_DECISION.match(r[2]) if len(r) >= 4 else None
+        fixed = bool(m) and m.group(1).lower() in ("fixed", "düzeltildi")
+        if len(r) < 4 or not r[0] or not r[1] or not m or len(r[3]) < 3 or (fixed and not re.search(r"\d", r[3])):
+            badd.append(n)
+    check(11, "every finding in part D of week11/store_check_11.md has a decision", bool(dec) and not badd,
+          "In part D of week11/store_check_11.md, every finding of the checklist, of the critical reviewer and of your "
+          "classmates must have a row with its source and its decision: fixed, with the version of the new build and "
+          "the number of your issue, or not fixed, with the reason. Found: "
+          + ("no such file." if sec is None else "no finding in the table." if not dec
+             else f"row {badd[0]} is not complete." if badd else "every finding has a decision."), DEADLINE)
+
+    # --- by Saturday: the tests stay green; the AI log of the whole week ------------------------------------------
+    _still_green(11)
+    _ai_log_whole_week(11)
+
+
+CHECKS = {1: week1, 2: week2, 3: week3, 4: week4, 5: week5, 6: week6, 7: week7, 8: week8, 9: week9, 10: week10, 11: week11}
 
 
 # ── secrets: this one runs for every week ────────────────────────────
@@ -3316,7 +3464,7 @@ def check_secrets() -> bool:
 #   change its entry here; `aiasd-claude/scripts/check_tr_coverage.py` lists the ones that
 #   no longer match. Weeks in TR_WEEKS are fully covered; a later week is shown in English.
 
-TR_WEEKS = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10})
+TR_WEEKS = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11})
 
 TR_RULES: list[tuple[str, str]] = [
     # --- every week: the AI log ---------------------------------------------------------------
@@ -4622,6 +4770,103 @@ TR_RULES: list[tuple[str, str]] = [
      'week04/store.json S5 içinde gönderimin tarihi, sürüm, durum (in review, approved ya da rejected), mağaza sayfasındaki ekran görüntülerinin sayısı (en az iki), gizlilik metninin https adresi ve evidence içinde week04/ içine kaydedilmiş gönderimin bir ekran görüntüsü olmalı ve hiçbir e-posta adresi olmamalı. Bulunan: S5 yok.'),
     ('week04/store.json S5 must have the date of the submission, the version, the status (in review, approved or rejected), the number of screenshots in the listing (at least two), the https address of your privacy text, and in evidence a screenshot of the submission saved in week04/, and no e-mail address. Found: one of them missing or wrong.',
      'week04/store.json S5 içinde gönderimin tarihi, sürüm, durum (in review, approved ya da rejected), mağaza sayfasındaki ekran görüntülerinin sayısı (en az iki), gizlilik metninin https adresi ve evidence içinde week04/ içine kaydedilmiş gönderimin bir ekran görüntüsü olmalı ve hiçbir e-posta adresi olmamalı. Bulunan: bunlardan biri eksik ya da yanlış.'),
+    # --- Week 11: the store pre-review (7 Dec 2026) -----------------------------------------------------------
+    ('week11/store_check_11.md names your store, the version that you tested and your phone',
+     'week11/store_check_11.md mağazanı, denediğin sürümü ve telefonunu anıyor'),
+    ('The first lines of week11/store_check_11.md must name your store, the version of your app that you tested and your phone. Found: no such file.',
+     'week11/store_check_11.md dosyasının ilk satırları mağazanı, uygulamanın denediğin sürümünü ve telefonunu anmalı. Bulunan: böyle bir dosya yok.'),
+    ('The first lines of week11/store_check_11.md must name your store, the version of your app that you tested and your phone. Found: the line {k} is empty.',
+     'week11/store_check_11.md dosyasının ilk satırları mağazanı, uygulamanın denediğin sürümünü ve telefonunu anmalı. Bulunan: {k} satırı boş.'),
+    ('The first lines of week11/store_check_11.md must name your store, the version of your app that you tested and your phone. Found: every line is filled in.',
+     'week11/store_check_11.md dosyasının ilk satırları mağazanı, uygulamanın denediğin sürümünü ve telefonunu anmalı. Bulunan: her satır dolu.'),
+    ('every item of the checklist in week11/store_check_11.md has its result and a note',
+     'week11/store_check_11.md içindeki kontrol listesinin her maddesinin sonucu ve notu var'),
+    ('In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) and a note of one sentence that says what you tried and what you saw. Found: no such file.',
+     'week11/store_check_11.md dosyasının A kısmında on maddenin her birinin sonucu (ok, problem ya da n/a) ve ne denediğini, ne gördüğünü söyleyen bir cümlelik notu olmalı. Bulunan: böyle bir dosya yok.'),
+    ('In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) and a note of one sentence that says what you tried and what you saw. Found: {n} item in the table.',
+     'week11/store_check_11.md dosyasının A kısmında on maddenin her birinin sonucu (ok, problem ya da n/a) ve ne denediğini, ne gördüğünü söyleyen bir cümlelik notu olmalı. Bulunan: tabloda {n} madde.'),
+    ('In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) and a note of one sentence that says what you tried and what you saw. Found: {n} items in the table.',
+     'week11/store_check_11.md dosyasının A kısmında on maddenin her birinin sonucu (ok, problem ya da n/a) ve ne denediğini, ne gördüğünü söyleyen bir cümlelik notu olmalı. Bulunan: tabloda {n} madde.'),
+    ('In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) and a note of one sentence that says what you tried and what you saw. Found: item {n} has no result or no note.',
+     'week11/store_check_11.md dosyasının A kısmında on maddenin her birinin sonucu (ok, problem ya da n/a) ve ne denediğini, ne gördüğünü söyleyen bir cümlelik notu olmalı. Bulunan: {n}. maddenin sonucu ya da notu yok.'),
+    ('In part A of week11/store_check_11.md, every one of the ten items must have its result (ok, problem or n/a) and a note of one sentence that says what you tried and what you saw. Found: every item is filled in.',
+     'week11/store_check_11.md dosyasının A kısmında on maddenin her birinin sonucu (ok, problem ya da n/a) ve ne denediğini, ne gördüğünü söyleyen bir cümlelik notu olmalı. Bulunan: her madde dolu.'),
+    ('the critical reviewer in week11/store_check_11.md has the three reasons and your checks',
+     'week11/store_check_11.md içindeki eleştirel gözden geçirenin üç nedeni ve senin kontrollerin var'),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: no such file.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: böyle bir dosya yok."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: B.1 is empty.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: B.1 boş."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: B.2 is empty.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: B.2 boş."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: {n} reason in the table of B.3.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: B.3 tablosunda {n} neden."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: {n} reasons in the table of B.3.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: B.3 tablosunda {n} neden."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: reason {n} has no link or no finding.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: {n}. nedenin linki ya da bulgusu yok."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: the line Answered is empty.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: Answered satırı boş."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: the line Wrong is empty.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: Wrong satırı boş."),
+    ("Part B of week11/store_check_11.md must hold what you asked (B.1), the assistant's three reasons word for word (B.2), and in B.3 for each reason the link of the guideline page that you read and what you found there, then the reason that you answered and the reason that is wrong. Found: every part is filled in.",
+     "week11/store_check_11.md dosyasının B kısmı ne sorduğunu (B.1), asistanın üç nedenini kelimesi kelimesine (B.2) ve B.3'te her neden için okuduğun kural sayfasının linkini ve orada ne bulduğunu, sonra yanıtladığın nedeni ve yanlış olan nedeni içermeli. Bulunan: her kısım dolu."),
+    ('week11/prereview_given.json records the two apps that you reviewed',
+     'week11/prereview_given.json incelediğin iki uygulamayı kaydediyor'),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: no such file, or it is not valid JSON.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: böyle bir dosya yok ya da geçerli bir JSON değil."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: {n} review.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: {n} inceleme."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: {n} reviews.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: {n} inceleme."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: review {n} is not complete.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: {n}. inceleme eksik."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: your own number as owner.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: sahip olarak kendi numaran yazılı."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: the same owner twice.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: aynı sahip iki kez yazılı."),
+    ("week11/prereview_given.json must have two reviews of two classmates' apps: for each, the 9-digit number of the owner, your device, the version that you installed, the number of the issue that you opened in the owner's repository and the number of findings in it. Found: two complete reviews.",
+     "week11/prereview_given.json iki sınıf arkadaşının uygulamasının iki incelemesini içermeli: her biri için sahibinin 9 haneli numarası, cihazın, kurduğun sürüm, sahibinin repo'sunda açtığın issue'nun numarası ve içindeki bulgu sayısı. Bulunan: iki tam inceleme."),
+    ('week11/prereview_received.json records the classmate who reviewed your app',
+     'week11/prereview_received.json uygulamanı inceleyen sınıf arkadaşını kaydediyor'),
+    ('week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the reviewer, the number of the issue that they opened in your repository and the number of findings in it. Found: no such file, or it is not valid JSON.',
+     "week11/prereview_received.json uygulamanın bir sınıf arkadaşın tarafından yapılan incelemesini içermeli: inceleyenin 9 haneli numarası, repo'nda açtığı issue'nun numarası ve içindeki bulgu sayısı. Bulunan: böyle bir dosya yok ya da geçerli bir JSON değil."),
+    ('week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the reviewer, the number of the issue that they opened in your repository and the number of findings in it. Found: no review.',
+     "week11/prereview_received.json uygulamanın bir sınıf arkadaşın tarafından yapılan incelemesini içermeli: inceleyenin 9 haneli numarası, repo'nda açtığı issue'nun numarası ve içindeki bulgu sayısı. Bulunan: hiç inceleme yok."),
+    ('week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the reviewer, the number of the issue that they opened in your repository and the number of findings in it. Found: review {n} is not complete.',
+     "week11/prereview_received.json uygulamanın bir sınıf arkadaşın tarafından yapılan incelemesini içermeli: inceleyenin 9 haneli numarası, repo'nda açtığı issue'nun numarası ve içindeki bulgu sayısı. Bulunan: {n}. inceleme eksik."),
+    ('week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the reviewer, the number of the issue that they opened in your repository and the number of findings in it. Found: your own number as reviewer.',
+     "week11/prereview_received.json uygulamanın bir sınıf arkadaşın tarafından yapılan incelemesini içermeli: inceleyenin 9 haneli numarası, repo'nda açtığı issue'nun numarası ve içindeki bulgu sayısı. Bulunan: inceleyen olarak kendi numaran yazılı."),
+    ('week11/prereview_received.json must have the review of your app by a classmate: the 9-digit number of the reviewer, the number of the issue that they opened in your repository and the number of findings in it. Found: a complete review.',
+     "week11/prereview_received.json uygulamanın bir sınıf arkadaşın tarafından yapılan incelemesini içermeli: inceleyenin 9 haneli numarası, repo'nda açtığı issue'nun numarası ve içindeki bulgu sayısı. Bulunan: tam bir inceleme."),
+    ('week11/server_check.png is there',
+     'week11/server_check.png var'),
+    ('week11/server_check.png must be the screenshot of your app after you logged in with Demo on mobile data (a .png or .jpg file). Found: no such file.',
+     'week11/server_check.png, mobil veride Demo ile giriş yaptıktan sonra uygulamanın ekran görüntüsü olmalı (.png ya da .jpg dosyası). Bulunan: böyle bir dosya yok.'),
+    ('week11/store_check_11.md has its host part',
+     'week11/store_check_11.md dosyasının host kısmı var'),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: no such file.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: böyle bir dosya yok."),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: no Server row.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: Server satırı yok."),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: the Server row is not complete.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: Server satırı eksik."),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: no link in the Server row.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: Server satırında link yok."),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: the line Data after a restart is empty.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: Data after a restart satırı boş."),
+    ("In part C of week11/store_check_11.md, the Server row must name the host, the plan, the day the plan ends, the link of the host's page where you read it and the day you checked it, and the line Data after a restart must be filled in. Found: every part is filled in.",
+     "week11/store_check_11.md dosyasının C kısmında Server satırı host'u, planı, planın bittiği günü, bunu okuduğun host sayfasının linkini ve kontrol ettiğin günü anmalı; Data after a restart satırı da dolu olmalı. Bulunan: her kısım dolu."),
+    ('every finding in part D of week11/store_check_11.md has a decision',
+     'week11/store_check_11.md dosyasının D kısmındaki her bulgunun bir kararı var'),
+    ('In part D of week11/store_check_11.md, every finding of the checklist, of the critical reviewer and of your classmates must have a row with its source and its decision: fixed, with the version of the new build and the number of your issue, or not fixed, with the reason. Found: no such file.',
+     "week11/store_check_11.md dosyasının D kısmında kontrol listesinin, eleştirel gözden geçirenin ve sınıf arkadaşlarının her bulgusunun, kaynağı ve kararıyla bir satırı olmalı: fixed ise yeni build'in sürümü ve issue'nun numarası, not fixed ise nedeni. Bulunan: böyle bir dosya yok."),
+    ('In part D of week11/store_check_11.md, every finding of the checklist, of the critical reviewer and of your classmates must have a row with its source and its decision: fixed, with the version of the new build and the number of your issue, or not fixed, with the reason. Found: no finding in the table.',
+     "week11/store_check_11.md dosyasının D kısmında kontrol listesinin, eleştirel gözden geçirenin ve sınıf arkadaşlarının her bulgusunun, kaynağı ve kararıyla bir satırı olmalı: fixed ise yeni build'in sürümü ve issue'nun numarası, not fixed ise nedeni. Bulunan: tabloda hiç bulgu yok."),
+    ('In part D of week11/store_check_11.md, every finding of the checklist, of the critical reviewer and of your classmates must have a row with its source and its decision: fixed, with the version of the new build and the number of your issue, or not fixed, with the reason. Found: row {n} is not complete.',
+     "week11/store_check_11.md dosyasının D kısmında kontrol listesinin, eleştirel gözden geçirenin ve sınıf arkadaşlarının her bulgusunun, kaynağı ve kararıyla bir satırı olmalı: fixed ise yeni build'in sürümü ve issue'nun numarası, not fixed ise nedeni. Bulunan: {n}. satır eksik."),
+    ('In part D of week11/store_check_11.md, every finding of the checklist, of the critical reviewer and of your classmates must have a row with its source and its decision: fixed, with the version of the new build and the number of your issue, or not fixed, with the reason. Found: every finding has a decision.',
+     "week11/store_check_11.md dosyasının D kısmında kontrol listesinin, eleştirel gözden geçirenin ve sınıf arkadaşlarının her bulgusunun, kaynağı ve kararıyla bir satırı olmalı: fixed ise yeni build'in sürümü ve issue'nun numarası, not fixed ise nedeni. Bulunan: her bulgunun bir kararı var."),
     # a course test the entries above do not name (they come first, so every LOGIN_NN of the table has its own Turkish)
     ('course test {k}: {w}', 'ders testi {k}: {w}'),
     ('Course test {k} ({w}) must pass. Found: {f}.', '{k} ders testi ({w}) geçmeli. Bulunan: {f}.'),

@@ -1,0 +1,5 @@
+# Week 11 — the same packages as Week 9.
+#
+#   pip install -r week11/requirements.txt
+
+-r ../week09/requirements.txt

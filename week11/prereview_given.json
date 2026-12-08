@@ -1,0 +1,28 @@
+{
+  "_how_to_fill_this_in": [
+    "This file records the two apps that YOU reviewed in the peer pre-review (ASSIGNMENT_11 §4.4).",
+    "owner is the 9-digit student number of the app's owner. Do not write your own number.",
+    "device names your phone. version is the version of the app that you installed from the owner's test track.",
+    "issue is the number of the issue that you opened in the owner's repository. findings is the number of findings in it (0 if you found nothing).",
+    "The owner writes the same review in their own week11/prereview_received.json. The instructor compares the two files.",
+    "Type this file yourself, by hand, right after the review. No assistant writes, translates or corrects it. A person reads it.",
+    "You may delete this block after you read it. The checker ignores it."
+  ],
+  "week": 11,
+  "given": [
+    {
+      "owner": "",
+      "device": "",
+      "version": "",
+      "issue": 0,
+      "findings": 0
+    },
+    {
+      "owner": "",
+      "device": "",
+      "version": "",
+      "issue": 0,
+      "findings": 0
+    }
+  ]
+}

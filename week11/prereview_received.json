@@ -1,0 +1,18 @@
+{
+  "_how_to_fill_this_in": [
+    "This file records the classmate who reviewed YOUR app in the peer pre-review (ASSIGNMENT_11 §4.4).",
+    "reviewer is the 9-digit student number of the classmate. issue is the number of the issue that they opened in your repository.",
+    "findings is the number of findings in the issue. Every finding also gets a decision in store_check_11.md §D.",
+    "The reviewer writes the same review in their own week11/prereview_given.json. The instructor compares the two files.",
+    "Type this file yourself, by hand. No assistant writes, translates or corrects it. A person reads it.",
+    "You may delete this block after you read it. The checker ignores it."
+  ],
+  "week": 11,
+  "received": [
+    {
+      "reviewer": "",
+      "issue": 0,
+      "findings": 0
+    }
+  ]
+}

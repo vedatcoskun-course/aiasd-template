@@ -1,0 +1,10 @@
+{
+  "_how_to_fill_this_in": [
+    "The YouTube link of your final video (VIDEO_EN.md / VIDEO_TR.md). The video must be Unlisted.",
+    "final_url: the link of your final video. Due Wednesday 16 Dec, 23:59.",
+    "Save the two screenshots of the version next to this file: version_console.png and version_app.png.",
+    "Commit and push this file from the terminal of your own computer.",
+    "You may delete this block after you read it. The checker ignores it."
+  ],
+  "final_url": ""
+}

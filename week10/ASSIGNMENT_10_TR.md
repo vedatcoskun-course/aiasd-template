@@ -486,3 +486,10 @@ flowchart LR
 
 Kullandığın gerçek barındırma yerini (host), veritabanını, LLM API'sini ve e-posta servisini adlandır. Diyagramın
 altına her düğüm için orada neyin çalıştığını bir cümleyle ve LLM API anahtarının nerede tutulduğunu yaz.
+
+---
+
+© 2026 Prof. Dr. Vedat COŞKUN. Tüm hakları saklıdır. Bu belge AIASD dersinin (İstanbul Atlas Üniversitesi, Güz 2026)
+ders materyalidir ve derse kayıtlı öğrencilere yalnızca derste kullanılmak üzere verilmiştir. Yazılı izin olmadan
+kopyalanamaz, paylaşılamaz ve yayımlanamaz. Bu belgeyi, bu derste yaptığın çalışma için yapay zeka asistanına verebilirsin. Bu not
+belgenin kendisini kapsar, senin yaptığın çalışmayı kapsamaz.

@@ -161,7 +161,7 @@ bir kontrol kanıttır, bu yüzden yapıştırın. 6. haftadan itibaren her push
 
 ---
 
-## 3. Düşman gözden geçiren
+## 3. Eleştirel gözden geçiren
 
 **Ne.** Asistana kendi işinizi ve bir rol verin: hayır demek isteyen yatırımcı, uygulamayı
 reddetmek isteyen mağaza incelemecisi ya da onu kırmak isteyen testçi veya saldırgan. En
@@ -184,7 +184,7 @@ yazdım."*
 **Günlükte.** Üç itirazı kelimesi kelimesine, hangisini nerede yanıtladığınızı ve
 hangisinin yanlış olduğunu hangi kanıtla gösterdiğinizi kaydedin.
 
-**Bu derste.** Ödevin istediği haftalarda iki düşman gözden geçireniniz vardır: insanlar
+**Bu derste.** Ödevin istediği haftalarda iki eleştirel gözden geçireniniz vardır: insanlar
 ve asistan. Yorumları farklı dosyalara gider.
 
 - İnsanlar, ödevin adını verdiği kişilerdir: 3. haftada dörtlü grubunuz, 6. haftada bir
@@ -480,15 +480,15 @@ Günlük iki kural daha taşır:
 | Hafta | Tekniğin hizmet ettiği teslim | Haftanın tekniği | Durum |
 |---|---|---|---|
 | 2 | Teklif Bölüm A, gereksinimler | §4 Çapraz sorgu | önerilen |
-| 3 | Teklif Bölüm B | §3 Düşman gözden geçiren (yatırımcı) | önerilen |
+| 3 | Teklif Bölüm B | §3 Eleştirel gözden geçiren (yatırımcı) | önerilen |
 | 4 | Tıklanabilir prototip, kabul ölçütlerinden test case'ler | §1 Önce kabul ölçütü | zorunlu |
 | 5 | Tasarım, API sözleşmesi, sunucu iskeleti, giriş testleri | §2 Çalıştırarak doğrulama | zorunlu |
-| 6 | Kendi özelliğiniz uçtan uca: sunucu, testler, web sayfası (dersin girişi bağlanmış) | §3 Düşman gözden geçiren (saldırgan) | zorunlu |
+| 6 | Kendi özelliğiniz uçtan uca: sunucu, testler, web sayfası (dersin girişi bağlanmış) | §3 Eleştirel gözden geçiren (saldırgan) | zorunlu |
 | 7 | Mobil istemci: giriş ve özelliğiniz | §6 Küçük diff'ler | zorunlu |
 | 8 | Sohbet botu: sunucunuz barındırılan bir LLM API'sini çağırır, mobil istemcide sohbet ekranı olur; özelliğiniz üç katmanda | §7 Katmanlar arası tutarlılık | zorunlu |
 | 9 | Beta test, hata listesi, test raporu | §8 Tahmin ile gözlem | zorunlu |
 | 10 | UAT raporu, gönderim | §5 Kaynak gösterttirme, kendi iddialarınız üzerinde | zorunlu |
-| 11 | Yayın, inceleme düzeltmeleri | §3 Düşman gözden geçiren (mağaza incelemecisi) | zorunlu |
+| 11 | Yayın, inceleme düzeltmeleri | §3 Eleştirel gözden geçiren (mağaza incelemecisi) | zorunlu |
 | 12 | Kapanış, poster | Yeni teknik yok: §9 Dönemin günlüğüne geriye bakış (en pahalıya mal olan hata) | zorunlu |
 
 2. ve 3. haftalarda teknik önerilmişti; 4. haftadan itibaren zorunludur. Haftanın
