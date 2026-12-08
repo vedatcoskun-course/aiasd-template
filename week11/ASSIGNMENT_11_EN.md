@@ -390,6 +390,9 @@ The commit point of the week asks for the following:
 The ten course tests and the tests of every test case with `"run": "server"` must stay green on GitHub. Never change
 `.github/workflows/check.yml` or `.github/check_deliverables.py`.
 
+**Your own packages.** On GitHub, the checker installs only `week11/requirements.txt`. If your server uses a package that is not in it, for example the package of your LLM API (`requests`, `httpx`, `google-genai`, `openai`), you must add it to `week11/requirements.txt`. Without it your server cannot start on GitHub, and every test fails there, even if the tests pass on your computer.
+
+
 ### 5.6 The project report and the user manual: due Wednesday 23 Dec, 23:59
 
 You must write two documents about your project. Together they will earn you up to 5 extra points: the project

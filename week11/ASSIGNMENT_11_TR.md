@@ -389,6 +389,9 @@ Haftanın commit puanı şunları istiyor:
 On ders testi ve `"run": "server"` olan her test case'in testleri GitHub'da yeşil kalmalı.
 `.github/workflows/check.yml` ya da `.github/check_deliverables.py` dosyasını asla değiştirme.
 
+**Kendi paketlerin.** GitHub'da checker yalnız `week11/requirements.txt` dosyasını kurar. Sunucun bu dosyada olmayan bir paket kullanıyorsa, örneğin LLM API'nin paketini (`requests`, `httpx`, `google-genai`, `openai`), onu `week11/requirements.txt` dosyasına eklemelisin. Eklemezsen sunucun GitHub'da başlayamaz ve testler kendi bilgisayarında geçse bile orada kalır.
+
+
 ### 5.6 Proje raporu ve kullanıcı kılavuzu: son gün Çarşamba 23 Aralık 23:59
 
 Projen hakkında iki belge yazmalısın. İkisi birlikte sana en çok 5 ek puan kazandıracak: proje raporu 3 puan,
