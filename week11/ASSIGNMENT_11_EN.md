@@ -11,6 +11,9 @@
 >   must report it in an issue with two screenshots of the new version (§5.1).
 > - If you have not submitted your app to a store yet, you must submit it now. From the day you submit it, this box
 >   applies to your app too.
+> - If you want to make an improvement that is not a risk of rejection, you must first ask for permission in an
+>   issue. If I approve it there, the rules of a new build apply (§5.1), and the time of the new review is your
+>   responsibility.
 
 ## 1. Rules and grading
 
@@ -286,6 +289,8 @@ Review the apps of two of the classmates who added you as a tester, as your stor
 3. Apply the checklist of §4.2 to that app.
 4. Write what you found as an issue in the app owner's repository. Title: `Pre-review: <name of the app>`. For
    every finding, write the item number of the checklist and what you saw. If you found nothing, write that too.
+   The other way is also accepted: you tell the owner what you saw, and the owner writes the issue from your notes
+   in their own repository, with your student number in it.
 5. Write the review in your own `week11/prereview_given.json`: the owner's student number, your phone, the version
    of the app, the issue number and the number of findings.
 
@@ -293,7 +298,7 @@ Also write the issue of the classmate who reviewed your app in your own `week11/
 reviewer's student number, the issue number and the number of findings. I will compare the two files; a record that
 the other side does not confirm will not be counted.
 
-You must write the issue and the two files yourself, in the lecture, right after the review. If an assistant writes
+The reviewer or the owner must write the issue, and each of you must write your own file, in the lecture, right after the review. If an assistant writes
 them, that item will earn 0 points.
 
 ### 4.5 The server check: `week11/server_check.png` and `store_check_11.md` §C

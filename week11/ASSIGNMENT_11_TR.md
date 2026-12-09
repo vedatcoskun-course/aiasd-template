@@ -10,6 +10,8 @@
 >   issue ile bildirmeli ve yeni sürümün iki ekran görüntüsünü eklemelisin (§5.1).
 > - Uygulamanı henüz bir mağazaya göndermediysen şimdi göndermelisin. Gönderdiğin günden itibaren bu kutu senin
 >   uygulaman için de geçerlidir.
+> - Ret riski olmayan bir iyileştirme yapmak istersen önce bir issue ile izin almalısın. Orada onaylarsam yeni
+>   build'in kuralları geçerlidir (§5.1) ve yeni incelemenin süresi senin sorumluluğundadır.
 
 ## 1. Kurallar ve notlandırma
 
@@ -285,6 +287,8 @@ incele:
 3. §4.2'deki kontrol listesini o uygulamada uygula.
 4. Bulduklarını uygulamanın sahibinin reposunda bir issue olarak yaz. Başlık: `Ön inceleme: <uygulamanın adı>`.
    Her bulgu için listenin madde numarasını ve ne gördüğünü yaz. Bulgu yoksa bunu da yaz.
+   Diğer yol da kabul edilir: gördüklerini uygulamanın sahibine anlatırsın ve sahibi, senin notlarından issue'yu
+   kendi reposunda yazar; issue'da senin öğrenci numaran da yer alır.
 5. İncelemeyi kendi `week11/prereview_given.json` dosyana yaz: uygulamanın sahibinin numarası, telefonun,
    uygulamanın sürümü, issue'nun numarası ve bulgu sayısı.
 
@@ -292,7 +296,7 @@ Uygulamanı inceleyen sınıf arkadaşının issue'sunu da kendi `week11/prerevi
 inceleyenin numarası, issue'nun numarası ve bulgu sayısı. İki dosyayı karşılaştıracağım; diğer tarafın
 doğrulamadığı bir kayıt sayılmayacak.
 
-Issue'yu ve iki dosyayı derste, incelemeden hemen sonra kendin yazmalısın. Bir asistan bunları yazarsa o madde 0
+Issue'yu inceleyen ya da uygulamanın sahibi yazmalı, her biriniz kendi dosyasını derste, incelemeden hemen sonra kendisi yazmalıdır. Bir asistan bunları yazarsa o madde 0
 puan alacak.
 
 ### 4.5 Sunucu kontrolü: `week11/server_check.png` ve `store_check_11.md` §C
