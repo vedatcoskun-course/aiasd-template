@@ -4,8 +4,9 @@
 
 **Due: Wednesday 16 Dec, 23:59** (both sections)
 
-The final video is your defence. The video must be at most 5 minutes long; anything after 5 minutes will not be
-counted. You must record the video in one take, without cuts.
+The final video is your defence. The video must be at most 5 minutes long. If 5 minutes is not enough for you,
+open an issue before you record, mention @VedatCOSKUN, and ask for more time with your reason. You must record
+the video in one take, without cuts.
 
 The video is recorded with the last version that you submitted to your store. If your app is not live yet,
 install it from your store's test track.

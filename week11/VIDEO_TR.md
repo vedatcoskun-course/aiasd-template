@@ -4,8 +4,9 @@
 
 **Son gün: Çarşamba 16 Aralık 23:59** (iki şube için de)
 
-Final videosu savunmandır. Video en fazla 5 dakika sürmelidir; 5 dakikadan sonrası sayılmayacak. Videoyu tek
-çekimde, kesmeden çekmelisin.
+Final videosu savunmandır. Video en fazla 5 dakika sürmelidir. 5 dakika sana yetmiyorsa, kayıttan önce bir issue
+açmalı, @VedatCOSKUN'u etiketlemeli ve gerekçesiyle ek süre istemelisin. Videoyu tek çekimde, kesmeden
+çekmelisin.
 
 Video, mağazaya gönderdiğin son sürümle çekilir. Uygulaman henüz yayında değilse onu mağazanın test kanalından
 kur.
