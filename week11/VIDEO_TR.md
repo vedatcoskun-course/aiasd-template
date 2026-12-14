@@ -22,10 +22,18 @@ yüzün aynı kayıtta görünür.
    da gerekmiyor; B bölümündeki kablo seçeneğine bak.
 4. Bilgisayarında Zoom'a kamera ve mikrofon izni ver. Mac kullanıyorsan Zoom'a ayrıca **Ekran Kaydı** izni de
    vermelisin.
-5. Telefonunu "Rahatsız Etme" moduna al. Telefonunun pili dolu olmalıdır. Uygulamayı telefonundan sil; videoda
+5. **Bilgisayarındaki Zoom'da dersin arka planını kullan. Bu arka plan olmadan çekilen video kabul edilmez.**
+   `week11/zoom_background.pptx` dosyasını PowerPoint, Keynote ya da Google Slides ile aç. Yalnız dört beyaz yazıyı
+   değiştir: `FirstName` (adın), `LASTNAME` (soyadın büyük harflerle), `CleverApp` (uygulamanın adı) ve `App Store`
+   (mağazan). Sonra slaytı PNG görüntüsü olarak kaydet (Mac'te PowerPoint: File → Export → PNG; Windows'ta: File →
+   Save As → PNG → Just This One; Google Slides: File → Download → PNG; Keynote: File → Export To → Images).
+   İstersen `week11/zoom_background.png` dosyasını bir AI aracıyla da değiştirebilirsin, ama her harfi kontrol et.
+   Zoom'da **Settings → Background & Effects → Virtual Backgrounds** bölümünü aç, **+ → Add Image**'e bas ve
+   görüntünü seç. İki kesik çizginin arasında otur. Bilgisayarının kamerası kayıt boyunca açık kalmalıdır.
+6. Telefonunu "Rahatsız Etme" moduna al. Telefonunun pili dolu olmalıdır. Uygulamayı telefonundan sil; videoda
    onu yeniden kuracaksın.
-6. **Asıl kayıttan önce 20 saniyelik bir deneme kaydı al ve izle.** Sesin, telefon ekranı ve yüzün kayıtta
-   görünmüyorsa ayarları düzelt. Bu kayıt yüklenmez.
+7. **Asıl kayıttan önce 20 saniyelik bir deneme kaydı al ve izle.** Sesin, telefon ekranı, yüzün ya da arka plan
+   kayıtta görünmüyorsa veya arka plandaki yazılar ters görünüyorsa ayarları düzelt. Bu kayıt yüklenmez.
 
 ## B. Kayıt (adım adım)
 

@@ -22,10 +22,19 @@ and your face appear in the same recording.
    you do not need this step either; see the cable option in part B.
 4. On your computer, give Zoom access to the camera and the microphone. On a Mac, you must also give Zoom the
    **Screen Recording** permission.
-5. Turn on "Do Not Disturb" on your phone. Your phone's battery must be full. Delete your app from your phone; you
+5. **Set the course background in Zoom on your computer. A video without this background will not be accepted.**
+   Open `week11/zoom_background.pptx` in PowerPoint, Keynote or Google Slides. Change only the four white texts:
+   `FirstName` (your first name), `LASTNAME` (your last name in capital letters), `CleverApp` (the name of your app)
+   and `App Store` (your store). Then save the slide as a PNG image (PowerPoint on a Mac: File → Export → PNG;
+   on Windows: File → Save As → PNG → Just This One; Google Slides: File → Download → PNG; Keynote: File → Export
+   To → Images). You may instead change `week11/zoom_background.png` with an AI tool, but check every letter. In
+   Zoom, open **Settings → Background & Effects → Virtual Backgrounds**, click **+ → Add Image** and choose your
+   image. Sit between the two dashed lines. Your computer's camera must stay on during the whole recording.
+6. Turn on "Do Not Disturb" on your phone. Your phone's battery must be full. Delete your app from your phone; you
    will install it again in the video.
-6. **Before the real recording, take a 20-second trial recording and watch it.** If your voice, your phone's
-   screen or your face is missing, fix the settings. You do not upload this recording.
+7. **Before the real recording, take a 20-second trial recording and watch it.** If your voice, your phone's
+   screen, your face or the background is missing, or the text of the background is reversed, fix the settings.
+   You do not upload this recording.
 
 ## B. Recording (step by step)
 
